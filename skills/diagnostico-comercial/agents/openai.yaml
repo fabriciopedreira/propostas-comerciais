@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagnóstico comercial"
+  short_description: "Descubra o problema e o valor antes de definir a oferta"
+  default_prompt: "Use $diagnostico-comercial para levantar os materiais que tenho, investigar o problema do cliente e avaliar se já dá para definir a oferta."
