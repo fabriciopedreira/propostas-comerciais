@@ -8,23 +8,51 @@ O cliente pede um robô para responder orçamentos em dois dias. O último levou
 
 A skill lê os materiais que você indicar, entrevista você sobre o que falta e ajuda a escolher qual problema resolver primeiro. No exemplo, vale verificar se o estoque pode ser confirmado antes. Ao final, você recebe uma recomendação, o que a sustenta e a próxima verificação antes de assumir um compromisso.
 
-[Ver uma conversa de exemplo](exemplos/diagnostico-comercial.md) · [Ler a skill](skills/diagnostico-comercial/SKILL.md)
+## Copie e cole na sua IA
 
-## Instalar no Codex
+Abra o projeto em que quer usar a skill e envie a mensagem abaixo. A IA precisa conseguir acessar o repositório e instalar skills no seu ambiente.
 
-Cole esta mensagem no Codex uma vez, em um ambiente com acesso ao repositório.
+```text
+Instale para mim, neste projeto, a skill de diagnóstico comercial deste repositório:
+https://github.com/fabriciopedreira/propostas-comerciais
+
+Depois, use a skill em um exemplo fictício e me mostre como começar com um cliente meu.
+```
+
+## Como começar
+
+Conte o que o cliente pediu, com as palavras que você usaria numa conversa. Por exemplo, envie esta mensagem.
+
+```text
+O cliente quer automatizar o atendimento porque os chamados se acumulam no fim do mês. O que ainda preciso entender antes de montar a proposta?
+```
+
+Você pode seguir de memória ou fornecer anotações, transcrição e mensagens. Compartilhe apenas dados que possa usar e remova identificadores desnecessários. Para concluir a qualquer momento, peça “Feche o diagnóstico com o que temos”.
+
+Se sua IA ainda não reconhecer a skill, abra uma nova conversa no mesmo projeto. No Codex, também dá para chamar a skill pelo nome com `$diagnostico-comercial`. No Claude Code, use `/diagnostico-comercial`.
+
+## Exemplo de uso
+
+No caso do atendimento, o comercial descobre que só os pedidos de troca estão acumulados. Enquanto o produto fica reservado, ele não pode ser vendido. Antes de oferecer uma automação, vale descobrir o que libera o estoque.
+
+[Leia a entrevista com e sem documentos](exemplos/diagnostico-comercial.md) · [Veja as instruções da skill](skills/diagnostico-comercial/SKILL.md)
+
+## Outras formas de instalar
+
+Use uma das alternativas abaixo se preferir fazer a instalação diretamente. Se já instalou a skill, pode pular esta seção.
+
+<details>
+<summary>Instalar para uso pessoal no Codex</summary>
+
+Cole esta mensagem no Codex em um ambiente com acesso ao repositório.
 
 ```text
 $skill-installer instale https://github.com/fabriciopedreira/propostas-comerciais/tree/main/skills/diagnostico-comercial
 ```
 
-Abra uma nova conversa depois da instalação. Se a skill ainda não aparecer, reinicie o Codex. Use o comando abaixo com o pedido real do cliente.
+Abra uma nova conversa depois da instalação. Se a skill ainda não aparecer, reinicie o Codex.
 
-```text
-$diagnostico-comercial O cliente quer automatizar o atendimento porque os chamados se acumulam no fim do mês. O que ainda preciso entender antes de montar a oferta?
-```
-
-Você pode seguir de memória ou fornecer anotações, transcrição e mensagens. Compartilhe apenas dados que possa usar e remova identificadores desnecessários. Para concluir a qualquer momento, peça “Feche o diagnóstico com o que temos”.
+</details>
 
 <details>
 <summary>Instalar só neste projeto pelo terminal</summary>
@@ -39,7 +67,7 @@ npx skills add fabriciopedreira/propostas-comerciais --skill diagnostico-comerci
 npx skills add fabriciopedreira/propostas-comerciais --skill diagnostico-comercial -a claude-code -p
 ```
 
-No Claude Code, use `/diagnostico-comercial`. A validação de comportamento deste projeto foi feita no Codex.
+A validação de comportamento deste projeto foi feita no Codex.
 
 </details>
 
