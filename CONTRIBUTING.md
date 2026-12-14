@@ -16,3 +16,14 @@ A entrada útil é o pedido do cliente, o problema observado, o impacto, o resul
 - [OpenAI · instalação por URL](https://github.com/openai/skills#installing-a-skill)
 - [Vercel · CLI skills](https://github.com/vercel-labs/skills)
 - [Claude Code · skills](https://code.claude.com/docs/en/skills)
+
+## Atualizar o ZIP para uso na web
+
+Mantenha uma pasta por skill na raiz de cada ZIP, com o mesmo conteúdo de `skills/<nome>/`. Depois de preparar as mudanças da skill com `git add`, gere o pacote a partir dos arquivos preparados. No exemplo abaixo, o arquivo inclui só o diagnóstico.
+
+```sh
+git archive --format=zip --output=downloads/diagnostico-comercial.zip "$(git write-tree):skills" diagnostico-comercial
+git add downloads/diagnostico-comercial.zip
+```
+
+Para outra skill, ajuste o nome e a exceção em `.gitignore`. Antes do envio, extraia o ZIP em uma pasta vazia e compare o conteúdo com a pasta de origem. O exemplo e os testes ficam fora do ZIP.
